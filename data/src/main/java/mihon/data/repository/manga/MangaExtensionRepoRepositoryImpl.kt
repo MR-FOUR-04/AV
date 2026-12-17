@@ -24,21 +24,21 @@ class MangaExtensionRepoRepositoryImpl(
                 val existingRepos = handler.awaitList { extension_reposQueries.findAll(::mapExtensionRepo) }
                 if (existingRepos.isEmpty()) {
                     insertRepo(
-                        baseUrl = "https://githubusercontent.com/keiyoushi/extensions/repo",
+                        baseUrl = "https://raw.githubusercontent.com/keiyoushi/extensions/repo",
                         name = "Keiyoushi",
                         shortName = "Keiyoushi",
                         website = "https://keiyoushi.github.io",
                         signingKeyFingerprint = "8138d14a0c3fa6c25b864f98d8418275c0861533e134625e6f4a86e2d0f785c4",
                     )
                     insertRepo(
-                        baseUrl = "https://githubusercontent.com/yuzono/manga-repo/repo",
+                        baseUrl = "https://raw.githubusercontent.com/yuzono/manga-repo/repo",
                         name = "Yuzono Manga",
                         shortName = "Yuzono",
                         website = "https://github.com/yuzono/manga-repo",
                         signingKeyFingerprint = "3395224b5349c9646d12e857a09887886874a8751822d3741227646834128895",
                     )
                     insertRepo(
-                        baseUrl = "https://githubusercontent.com/zosetsu-repo/tachi-repo/repo",
+                        baseUrl = "https://raw.githubusercontent.com/zosetsu-repo/tachi-repo/repo",
                         name = "Zosetsu",
                         shortName = "Zosetsu",
                         website = "https://github.com/zosetsu-repo/tachi-rep",
