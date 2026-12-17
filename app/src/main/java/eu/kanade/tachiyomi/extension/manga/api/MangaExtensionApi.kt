@@ -113,7 +113,7 @@ internal class MangaExtensionApi {
         return this
             .filter {
                 val libVersion = it.extractLibVersion()
-                libVersion >= MangaExtensionLoader.LIB_VERSION_MIN && libVersion <= MangaExtensionLoader.LIB_VERSION_MAX
+                it.nsfw == 0 && libVersion >= MangaExtensionLoader.LIB_VERSION_MIN && libVersion <= MangaExtensionLoader.LIB_VERSION_MAX
             }
             .map {
                 MangaExtension.Available(
@@ -123,7 +123,7 @@ internal class MangaExtensionApi {
                     versionCode = it.code,
                     libVersion = it.extractLibVersion(),
                     lang = it.lang,
-                    isNsfw = it.nsfw == 1,
+                    isNsfw = false,
                     sources = it.sources?.map(extensionSourceMapper).orEmpty(),
                     apkName = it.apk,
                     iconUrl = "$repoUrl/icon/${it.pkg}.png",
