@@ -41,7 +41,7 @@ class MangaExtensionRepoRepositoryImpl(
                         baseUrl = "https://raw.githubusercontent.com/zosetsu-repo/tachi-repo/repo",
                         name = "Zosetsu",
                         shortName = "Zosetsu",
-                        website = "https://github.com/zosetsu-repo/tachi-rep",
+                        website = "https://github.com/zosetsu-repo/tachi-repo",
                         signingKeyFingerprint = "e2f1c7a49c0e1d3b5a7f8c9e0b1d2f3a4c5e6b7d8f9a0c1e2b3d4f5a6c7e8b9a",
                     )
                 }
