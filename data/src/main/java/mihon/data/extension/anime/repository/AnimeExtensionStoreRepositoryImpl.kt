@@ -1,9 +1,13 @@
 package mihon.data.extension.anime.repository
 
 import eu.kanade.tachiyomi.extension.anime.model.AnimeExtension
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import logcat.LogPriority
 import mihon.data.extension.anime.service.AnimeExtensionStoreService
@@ -16,6 +20,29 @@ class AnimeExtensionStoreRepositoryImpl(
     private val service: AnimeExtensionStoreService,
     private val handler: AnimeDatabaseHandler,
 ) : AnimeExtensionStoreRepository {
+
+    private val repoScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    init {
+        repoScope.launch {
+            try {
+                val existingStores = handler.awaitList { extension_storeQueries.getAll(::extensionStoreMapper) }
+                if (existingStores.isEmpty()) {
+                    val defaultAnimeRepos = listOf(
+                        "https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json",
+                        "https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json",
+                        "https://raw.githubusercontent.com/salmanbappi/extensions-repo/main/index.min.json",
+                    )
+                    defaultAnimeRepos.forEach { repoUrl ->
+                        insert(repoUrl)
+                    }
+                }
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Failed to pre-populate default anime extension stores" }
+            }
+        }
+    }
+
     override suspend fun insert(indexUrl: String): Result<Unit> {
         return service.fetch(indexUrl).mapCatching { upsert(it) }
     }
@@ -80,6 +107,7 @@ class AnimeExtensionStoreRepositoryImpl(
                 }
                     .awaitAll()
                     .flatMap { it.getOrDefault(emptyList()) }
+                    .filter { !it.isNsfw }
             }
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
